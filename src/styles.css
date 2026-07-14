@@ -3,7 +3,7 @@
 @import "tw-animate-css";
 
 @theme inline {
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -37,30 +37,30 @@
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 1.5rem; /* 24px */
 
-  /* OrthoCare palette */
-  --background: oklch(0.949 0.019 92); /* #F4F1E8 */
-  --foreground: oklch(0.28 0.03 130); /* deep primary green */
-  --card: oklch(0.918 0.022 92); /* #E8E2D0 surface */
-  --card-foreground: oklch(0.28 0.03 130);
-  --popover: oklch(0.949 0.019 92);
-  --popover-foreground: oklch(0.28 0.03 130);
-  --primary: oklch(0.31 0.03 130); /* #2D3A1F */
-  --primary-foreground: oklch(0.98 0.01 92);
-  --secondary: oklch(0.918 0.022 92);
-  --secondary-foreground: oklch(0.28 0.03 130);
-  --muted: oklch(0.918 0.022 92);
-  --muted-foreground: oklch(0.45 0.02 130);
-  --accent: oklch(0.72 0.06 82); /* #B8A678 */
-  --accent-foreground: oklch(0.28 0.03 130);
-  --destructive: oklch(0.55 0.19 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.83 0.015 130); /* #CDD2C9 */
-  --input: oklch(0.83 0.015 130);
-  --ring: oklch(0.72 0.06 82);
-  --surface: oklch(0.918 0.022 92);
-  --surface-foreground: oklch(0.28 0.03 130);
+  /* OrthoCare palette - Warm Light Elegant Healthcare */
+  --background: #f4f1e8;
+  --foreground: #2d3a1f;
+  --card: #e8e2d0;
+  --card-foreground: #2d3a1f;
+  --popover: #e8e2d0;
+  --popover-foreground: #2d3a1f;
+  --primary: #2d3a1f;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e2d0;
+  --secondary-foreground: #2d3a1f;
+  --muted: #e8e2d0;
+  --muted-foreground: #607050;
+  --accent: #b8a678;
+  --accent-foreground: #2d3a1f;
+  --destructive: #a34e36;
+  --destructive-foreground: #ffffff;
+  --border: #cdd2c9;
+  --input: #cdd2c9;
+  --ring: #b8a678;
+  --surface: #e8e2d0;
+  --surface-foreground: #2d3a1f;
 }
 
 @layer base {
@@ -94,26 +94,26 @@
 
 @utility container-page {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1080px;
   margin-inline: auto;
-  padding-inline: 1.25rem; /* 20px (Mobile) */
+  padding-inline: 1.25rem; /* 20px (Mobile: 20-24px) */
 }
 
 @media (min-width: 640px) {
   .container-page {
-    padding-inline: 2rem; /* 32px (Tablet) */
+    padding-inline: 1.5rem; /* 24px (Tablet: 24-32px) */
   }
 }
 
 @media (min-width: 1024px) {
   .container-page {
-    padding-inline: 3.5rem; /* 56px (Laptop) */
+    padding-inline: 2rem; /* 32px (Laptop: 32-40px) */
   }
 }
 
 @media (min-width: 1280px) {
   .container-page {
-    padding-inline: 4.5rem; /* 72px (Desktop) */
+    padding-inline: 2.5rem; /* 40px (Desktop: 40px) */
   }
 }
 
@@ -122,21 +122,19 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--color-primary);
-  color: var(--color-primary-foreground);
+  background-color: #2d3a1f;
+  color: #ffffff;
   padding: 0.9rem 1.6rem;
-  border-radius: 1rem;
+  border-radius: 1.5rem;
   font-weight: 500;
   font-size: 0.95rem;
   min-height: 48px;
   transition:
     transform 0.2s ease,
-    background-color 0.2s ease,
     box-shadow 0.2s ease;
-  box-shadow: 0 6px 20px -12px color-mix(in oklab, var(--color-primary) 60%, transparent);
   &:hover {
-    background-color: color-mix(in oklab, var(--color-primary) 88%, black);
-    transform: translateY(-1px);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 25px -5px rgba(45, 58, 31, 0.25);
   }
 }
 
@@ -146,24 +144,25 @@
   justify-content: center;
   gap: 0.5rem;
   background-color: transparent;
-  color: var(--color-primary);
+  color: #2d3a1f;
   padding: 0.9rem 1.6rem;
-  border-radius: 1rem;
+  border-radius: 1.5rem;
   font-weight: 500;
   font-size: 0.95rem;
   min-height: 48px;
-  border: 1px solid var(--color-primary);
+  border: 1px solid #2d3a1f;
   transition: all 0.2s ease;
   &:hover {
-    border-color: var(--color-accent);
-    background-color: color-mix(in oklab, var(--color-accent) 15%, transparent);
+    border-color: #b8a678;
+    color: #b8a678;
+    transform: scale(1.02);
   }
 }
 
 @utility card-soft {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
+  background-color: #e8e2d0;
+  border: 1px solid #cdd2c9;
+  border-radius: 1.5rem; /* 24px */
   padding: 2rem;
   transition:
     transform 0.3s ease,
@@ -174,8 +173,8 @@
 @utility card-hover {
   &:hover {
     transform: translateY(-4px);
-    border-color: var(--color-accent);
-    box-shadow: 0 20px 40px -24px color-mix(in oklab, var(--color-primary) 30%, transparent);
+    border-color: #b8a678;
+    box-shadow: 0 20px 40px -20px rgba(184, 166, 120, 0.2);
   }
 }
 
