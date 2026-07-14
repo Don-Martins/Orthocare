@@ -1,0 +1,194 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+}
+
+:root {
+  --radius: 1.5rem; /* 24px */
+
+  /* OrthoCare palette - Warm Light Elegant Healthcare */
+  --background: #f4f1e8;
+  --foreground: #2d3a1f;
+  --card: #e8e2d0;
+  --card-foreground: #2d3a1f;
+  --popover: #e8e2d0;
+  --popover-foreground: #2d3a1f;
+  --primary: #2d3a1f;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e2d0;
+  --secondary-foreground: #2d3a1f;
+  --muted: #e8e2d0;
+  --muted-foreground: #607050;
+  --accent: #b8a678;
+  --accent-foreground: #2d3a1f;
+  --destructive: #a34e36;
+  --destructive-foreground: #ffffff;
+  --border: #cdd2c9;
+  --input: #cdd2c9;
+  --ring: #b8a678;
+  --surface: #e8e2d0;
+  --surface-foreground: #2d3a1f;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 1.25rem; /* 20px (Mobile: 20-24px) */
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem; /* 24px (Tablet: 24-32px) */
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem; /* 32px (Laptop: 32-40px) */
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-page {
+    padding-inline: 2.5rem; /* 40px (Desktop: 40px) */
+  }
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #2d3a1f;
+  color: #ffffff;
+  padding: 0.9rem 1.6rem;
+  border-radius: 1.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  min-height: 48px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 25px -5px rgba(45, 58, 31, 0.25);
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: #2d3a1f;
+  padding: 0.9rem 1.6rem;
+  border-radius: 1.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  min-height: 48px;
+  border: 1px solid #2d3a1f;
+  transition: all 0.2s ease;
+  &:hover {
+    border-color: #b8a678;
+    color: #b8a678;
+    transform: scale(1.02);
+  }
+}
+
+@utility card-soft {
+  background-color: #e8e2d0;
+  border: 1px solid #cdd2c9;
+  border-radius: 1.5rem; /* 24px */
+  padding: 2rem;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@utility card-hover {
+  &:hover {
+    transform: translateY(-4px);
+    border-color: #b8a678;
+    box-shadow: 0 20px 40px -20px rgba(184, 166, 120, 0.2);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}

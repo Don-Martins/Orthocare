@@ -1,0 +1,6 @@
+{
+  "name": "OrthoCare",
+  "description": "An advanced orthopedic specialist clinic web application helping patients regain confidence in movement and live pain-free.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
